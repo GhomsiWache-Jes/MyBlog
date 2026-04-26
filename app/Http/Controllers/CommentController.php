@@ -23,4 +23,15 @@ class CommentController extends Controller
 
         return back()->with('success', 'Comment added successfully.');
     }
+
+    public function destroy(Comment $comment)
+    {
+        // Check if the authenticated user is the comment author
+        if (Auth::id() !== $comment->user_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $comment->delete();
+        return back()->with('success', 'Comment deleted successfully.');
+    }
 }

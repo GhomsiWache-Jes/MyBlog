@@ -16,11 +16,22 @@
         @forelse($posts as $post)
             <article class="mb-8 p-6 border rounded-lg shadow-sm">
                 <header class="mb-4">
-                    <h2 class="text-xl font-semibold">{{ $post->title }}</h2>
-                    <p class="text-sm text-gray-600">by {{ $post->user->name }} · {{ $post->created_at->diffForHumans() }}</p>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h2 class="text-xl font-semibold">{{ $post->title }}</h2>
+                            <p class="text-sm text-gray-600">by {{ $post->user->name }} · {{ $post->created_at->diffForHumans() }}</p>
+                        </div>
+                        @if(auth()->id() === $post->user_id)
+                            <form action="{{ route('posts.destroy', $post) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-xs bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" onclick="return confirm('Delete this post?')">Delete</button>
+                            </form>
+                        @endif
+                    </div>
                 </header>
 
-                <div class="mb-4 text-gray-800">{{ $post->content }}</div>
+                <div class="mb-6 p-4 bg-gray-50 rounded text-gray-800 whitespace-pre-wrap">{{ $post->content }}</div>
 
                 <div class="flex flex-wrap gap-3 items-center mb-4">
                     <span class="text-sm text-gray-600">{{ $post->comments->count() }} comment(s)</span>
@@ -47,9 +58,21 @@
                     @else
                         <ul class="space-y-3">
                             @foreach($post->comments as $comment)
-                                <li class="p-3 bg-gray-50 rounded">
-                                    <p class="text-sm text-gray-800">{{ $comment->comment }}</p>
-                                    <p class="text-xs text-gray-500">by {{ $comment->user->name }} · {{ $comment->created_at->diffForHumans() }}</p>
+                                <li class="p-4 bg-gray-50 rounded border-l-4 border-blue-500">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <p class="text-sm font-semibold text-gray-800">{{ $comment->user->name }}</p>
+                                            <p class="text-xs text-gray-500">{{ $comment->created_at->diffForHumans() }}</p>
+                                        </div>
+                                        @if(auth()->id() === $comment->user_id)
+                                            <form action="{{ route('comments.destroy', $comment) }}" method="POST" style="display:inline;">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-xs bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="return confirm('Delete this comment?')">Delete</button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                    <p class="text-sm text-gray-800 whitespace-pre-wrap bg-white p-2 rounded mt-2">{{ $comment->comment }}</p>
                                 </li>
                             @endforeach
                         </ul>

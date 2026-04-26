@@ -19,7 +19,12 @@
                 <a href="{{ url('/users') }}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Users</a>
                 <a href="{{ url('/Contact') }}" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
                 @auth
-                    <span class="text-gray-700 px-3 py-2 rounded-md text-sm font-medium">{{ Auth::user()->name }}</span>
+                    <span class="flex items-center text-blue-600 px-3 py-2 rounded-md text-sm font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c2.761 0 5.303.888 7.379 2.404M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        {{ Auth::user()->name }}
+                    </span>
                     <form action="{{ route('logout') }}" method="POST" class="inline-block">
                         @csrf
                         <button type="submit" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Logout</button>
@@ -46,7 +51,12 @@
             <a href="{{ url('/services') }}" class="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">Services</a>
             <a href="{{ url('/contact') }}" class="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium">Contact</a>
             @auth
-                <div class="block text-gray-700 px-3 py-2 rounded-md text-base font-medium">{{ Auth::user()->name }}</div>
+                <div class="flex items-center text-blue-600 px-3 py-2 rounded-md text-base font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 15c2.761 0 5.303.888 7.379 2.404M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    {{ Auth::user()->name }}
+                </div>
                 <form action="{{ route('logout') }}" method="POST" class="px-3 py-2">
                     @csrf
                     <button type="submit" class="w-full text-left text-gray-700 hover:text-blue-600">Logout</button>
